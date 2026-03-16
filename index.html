@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Science Awareness</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background-color: #fcf9f4;
+            color: #2f3e2f;
+            line-height: 1.6;
+        }
+
+        .navbar {
+            background-color: #4a6b4a;
+            padding: 1rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 1.2rem 1.8rem;
+            border-bottom: 5px solid #d6b17e;
+            box-shadow: 0 4px 12px rgba(0,20,0,0.1);
+        }
+
+        .navbar a {
+            color: #fdf7ed;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            padding: 0.4rem 0.2rem;
+            border-bottom: 2px solid transparent;
+            transition: 0.2s;
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+        }
+
+        .navbar a:hover {
+            border-bottom-color: #f5d7a7;
+            color: #fef3d9;
+            transform: translateY(-2px);
+        }
+
+        .hero {
+            background: linear-gradient(145deg, #f3ede3, #fffaf2);
+            text-align: center;
+            padding: 3rem 1.5rem 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 350;
+            color: #3b543b;
+            text-shadow: 2px 2px 0 #e2d6c4;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 1rem auto;
+            color: #4e624e;
+            background: rgba(210, 185, 150, 0.15);
+            padding: 1rem 2rem;
+            border-radius: 60px;
+        }
+
+        .tagline {
+            font-style: italic;
+            color: #6f4e2e;
+            font-size: 1.4rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 25px;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            color: #4f6b4f;
+            border-left: 8px solid #b5946e;
+            padding-left: 20px;
+            margin: 2.5rem 0 1.5rem 0;
+            font-weight: 400;
+        }
+
+        .discipline-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 30px;
+            margin: 40px 0 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 32px;
+            padding: 2rem 1.5rem;
+            box-shadow: 0 15px 30px -12px rgba(80, 60, 30, 0.15);
+            transition: transform 0.2s;
+            border: 1px solid #e7dccc;
+            text-align: left;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: #bda27e;
+        }
+
+        .card h3 {
+            font-size: 1.8rem;
+            color: #7d623c;
+            margin-bottom: 15px;
+            font-weight: 400;
+            border-bottom: 2px dotted #decbb2;
+            padding-bottom: 8px;
+        }
+
+        .card p {
+            color: #475a47;
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .card .explore-link {
+            text-decoration: none;
+            background-color: #9c7e5c;
+            color: white;
+            padding: 8px 22px;
+            border-radius: 40px;
+            font-weight: 500;
+            display: inline-block;
+            transition: background 0.2s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .card .explore-link:hover {
+            background-color: #7e6447;
+        }
+
+        .career-table {
+            overflow-x: auto;
+            margin: 40px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        th {
+            background-color: #846f53;
+            color: white;
+            font-weight: 500;
+            font-size: 1.2rem;
+            padding: 16px 10px;
+        }
+
+        td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #e0d4c4;
+            color: #2f3e2f;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .connect-form {
+            background: #f0e8dd;
+            border-radius: 48px;
+            padding: 40px 35px;
+            max-width: 650px;
+            margin: 40px auto;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(90, 70, 40, 0.1);
+        }
+
+        .connect-form h3 {
+            font-size: 2rem;
+            color: #4d633c;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin: 20px 0;
+        }
+
+        input {
+            padding: 14px 22px;
+            width: 80%;
+            max-width: 400px;
+            border: 2px solid #cfbc9f;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            background-color: white;
+            transition: 0.2s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #7f9a6b;
+        }
+
+        button {
+            background-color: #7b8f5f;
+            color: white;
+            border: none;
+            padding: 14px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 15px;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background-color: #607348;
+        }
+
+        footer {
+            background-color: #435a43;
+            color: #f5ebdb;
+            text-align: center;
+            padding: 2.5rem 1rem;
+            margin-top: 50px;
+            border-top: 6px solid #cfa668;
+        }
+
+        footer a {
+            color: #fbe5c2;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        hr {
+            border: none;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #cbb592, transparent);
+            width: 70%;
+            margin: 40px auto;
+        }
+
+        .breadcrumb-note {
+            text-align: center;
+            color: #756045;
+            font-size: 0.95rem;
+            margin: 30px 0 -20px;
+        }
+
+        @media (max-width: 700px) {
+            .navbar a {
+                font-size: 1rem;
+                white-space: normal;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== NAVIGATION WITH CORRECT LINKS ========== -->
+    <div class="navbar">
+        <a href="index.html">🏠 Home</a>
+        <a href="about.html">📘 About Home Science</a>
+        <a href="extension.html">🌾 Extension Education</a>
+        <a href="nutrition.html">🍎 Nutrition & Food Science</a>
+        <a href="human-development.html">👪 Human Development</a>
+        <a href="textile-clothing.html">🧵 Textile & Clothing</a>
+        <a href="family-resource-mgmt.html">🏡 Family Resource Management</a>
+        <a href="resources.html">📚 Learning Resources</a>
+        <a href="contact.html">📞 Contact</a>
+    </div>
+
+    <!-- Hero section -->
+    <div class="hero">
+        <h1> HOME SCIENCE</h1>
+        <p class="tagline">where nutrition, family, textiles & community meet</p>
+        <p>Home Science is an interdisciplinary field that empowers individuals, strengthens families, and builds sustainable communities. From what’s on your plate to the fabric you wear — discover how this science creates positive change.</p>
+    </div>
+
+    <div class="container">
+
+        <!-- About Home Science intro -->
+        <h2>📌 About Home Science</h2>
+        <p style="font-size:1.2rem; background:#f5efe7; padding:25px; border-radius:50px;">
+            Home Science (or Family & Community Sciences) integrates knowledge from <strong>nutrition, human development, textiles, resource management, and extension education</strong>. It’s a holistic discipline that prepares you to improve quality of life — at home and in society.
+        </p>
+
+        <!-- Discipline cards – each link now points to the correct page -->
+        <h2>🔍 core areas we focus on</h2>
+        <div class="discipline-grid">
+            <div class="card">
+                <h3>📘 About Home Science</h3>
+                <p>History, philosophy, and scope of Home Science. Understand how this multidisciplinary field evolved to address modern challenges.</p>
+                <a href="about.html" class="explore-link">Explore →</a>
+            </div>
+            <div class="card">
+                <h3>🌾 Extension Education</h3>
+                <p>Bridging research and rural communities: extension methods, communication, and participatory development.</p>
+                <a href="extension.html" class="explore-link">Explore →</a>
+            </div>
+            <div class="card">
+                <h3>🍎 Nutrition & Food Science</h3>
+                <p>Diet planning, public health nutrition, food chemistry, and safety. Learn to combat malnutrition.</p>
+                <a href="nutrition.html" class="explore-link">Explore →</a>
+            </div>
+            <div class="card">
+                <h3>👪 Human Development</h3>
+                <p>Lifespan psychology, early childhood education, family dynamics, and counselling.</p>
+                <a href="human-development.html" class="explore-link">Explore →</a>
+            </div>
+            <div class="card">
+                <h3>🧵 Textile & Clothing</h3>
+                <p>Fabric science, sustainable fashion, textile designing, and traditional crafts.</p>
+                <a href="textile-clothing.html" class="explore-link">Explore →</a>
+            </div>
+            <div class="card">
+                <h3>🏡 Family Resource Management</h3>
+                <p>Budgeting, housing, interior design, time management, and consumer education.</p>
+                <a href="family-resource-mgmt.html" class="explore-link">Explore →</a>
+            </div>
+            <div class="card">
+                <h3>📚 Learning Resources</h3>
+                <p>Free e-books, online courses, research papers, and toolkits for students and professionals.</p>
+                <a href="resources.html" class="explore-link">Access →</a>
+            </div>
+            <div class="card">
+                <h3>📞 Contact experts</h3>
+                <p>Have questions? Reach out to university departments, extension officers, or career counsellors.</p>
+                <a href="contact.html" class="explore-link">Get in touch</a>
+            </div>
+        </div>
+
+        <hr>
+
+        <!-- Table: Home Science disciplines & career pathways -->
+        <h2>from study to career</h2>
+        <div class="career-table">
+            <table>
+                <thead>
+                    <tr><th>Discipline</th><th>What you'll do</th><th>Example careers</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Nutrition & Food Science</td><td>Analyze diets, improve food quality</td><td>Dietitian, food technologist, nutrition educator</td></tr>
+                    <tr><td>Human Development</td><td>Support children, families, elderly</td><td>Child counsellor, early childhood coordinator</td></tr>
+                    <tr><td>Textile & Clothing</td><td>Design textiles, quality testing</td><td>Textile designer, fashion merchandiser</td></tr>
+                    <tr><td>Family Resource Management</td><td>Optimize home & community resources</td><td>Interior designer, housing manager</td></tr>
+                    <tr><td>Extension Education</td><td>Empower rural communities</td><td>Extension officer, NGO program lead</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Newsletter / join awareness form -->
+        <div class="connect-form">
+            <h3>✉️ stay aware & inspired</h3>
+            <p>Subscribe to receive free resources, career stories, and Home Science updates.</p>
+            <div class="form-group">
+                <input type="text" placeholder="Your name" aria-label="Name">
+            </div>
+            <div class="form-group">
+                <input type="email" placeholder="Email address" aria-label="Email">
+            </div>
+            <button>join the community</button>
+            <p style="margin-top:20px; font-size:0.9rem;">We respect your privacy – no spam.</p>
+        </div>
+
+        <!-- breadcrumb note (optional) -->
+        <div class="breadcrumb-note">
+        </div>
+<div style="text-align: center; margin: 40px auto;">
+    <h2></h2>
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/CwySasZ5RHo" 
+        title="YouTube video player" frameborder="0" 
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+        referrerpolicy="strict-origin-when-cross-origin" 
+        allowfullscreen>
+    </iframe>
+    <p style="color: #4e624e; margin-top: 10px;">Source: YouTube</p>
+</div>
+    </div> <!-- end container -->
+
+    <!-- footer with corrected links -->
+    <footer>
+        <p style="font-size:1.5rem;">❤️‍🔥 Home Science — knowledge that lives at home</p>
+        <p>
+            <a href="index.html">Home</a> |
+            <a href="about.html">About</a> |
+            <a href="extension.html">Extension</a> |
+            <a href="nutrition.html">Nutrition</a> |
+            <a href="human-development.html">Human Development</a> |
+            <a href="textile-clothing.html">Textile</a> |
+            <a href="family-resource-mgmt.html">Resource Management</a> |
+            <a href="resources.html">Learning Resources</a> |
+            <a href="contact.html">Contact</a>
+        </p>
+        <p style="margin-top:20px;"></p>
+        <p>© 2026 Home Science: designed for open learning</p>
+    </footer>
+
+</body>
+</html>

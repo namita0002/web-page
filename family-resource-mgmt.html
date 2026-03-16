@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Family Resource Management · live wisely</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background-color: #fcf9f4;
+            color: #2f3e2f;
+            line-height: 1.6;
+        }
+        .navbar {
+            background-color: #4a6b4a;
+            padding: 1rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 1.2rem 1.8rem;
+            border-bottom: 5px solid #d6b17e;
+            box-shadow: 0 4px 12px rgba(0,20,0,0.1);
+        }
+        .navbar a {
+            color: #fdf7ed;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            padding: 0.4rem 0.2rem;
+            border-bottom: 2px solid transparent;
+            transition: 0.2s;
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+        }
+        .navbar a:hover {
+            border-bottom-color: #f5d7a7;
+            color: #fef3d9;
+            transform: translateY(-2px);
+        }
+        .navbar a[href="family-resource-mgmt.html"] {
+            border-bottom-color: #f5d7a7;
+            font-weight: 600;
+        }
+        .page-header {
+            background: linear-gradient(145deg, #efe7db, #fffaf2);
+            text-align: center;
+            padding: 2.5rem 1.5rem 1.8rem;
+        }
+        .page-header h1 {
+            font-size: 3.2rem;
+            font-weight: 300;
+            color: #3b543b;
+            text-shadow: 2px 2px 0 #ded1bd;
+            margin-bottom: 0.5rem;
+        }
+        .page-header p {
+            font-size: 1.4rem;
+            max-width: 800px;
+            margin: 1rem auto;
+            color: #4e624e;
+            background: rgba(210, 185, 150, 0.2);
+            padding: 0.8rem 2rem;
+            border-radius: 60px;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 0 25px;
+        }
+        h2 {
+            font-size: 2.2rem;
+            color: #4f6b4f;
+            border-left: 8px solid #b5946e;
+            padding-left: 20px;
+            margin: 2rem 0 1.5rem 0;
+            font-weight: 400;
+        }
+        /* card grid for key areas */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin: 2rem 0;
+        }
+        .card {
+            background: white;
+            border-radius: 30px;
+            padding: 1.8rem 1rem;
+            box-shadow: 0 12px 24px -10px rgba(80, 60, 30, 0.15);
+            border: 1px solid #e7dccc;
+            transition: 0.2s;
+            text-align: center;
+        }
+        .card:hover {
+            transform: scale(1.02);
+            border-color: #bda27e;
+        }
+        .card .icon {
+            font-size: 3.2rem;
+            margin-bottom: 10px;
+        }
+        .card h3 {
+            font-size: 1.8rem;
+            color: #7d623c;
+            margin-bottom: 10px;
+            font-weight: 400;
+        }
+        .card p {
+            color: #475a47;
+            font-size: 1rem;
+        }
+        /* quick tips table */
+        .tips-table {
+            background: white;
+            border-radius: 30px;
+            overflow: hidden;
+            margin: 30px 0 40px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+        .tips-row {
+            display: flex;
+            border-bottom: 1px solid #e0d4c4;
+        }
+        .tips-row:last-child {
+            border-bottom: none;
+        }
+        .tips-cell {
+            flex: 1;
+            padding: 15px 20px;
+            font-size: 1.1rem;
+        }
+        .tips-cell:first-child {
+            font-weight: 600;
+            background: #f6efe5;
+            color: #5d4632;
+        }
+        .highlight-fact {
+            background: #e2d9cb;
+            border-radius: 50px;
+            padding: 1.5rem 2rem;
+            margin: 30px 0;
+            font-size: 1.3rem;
+            text-align: center;
+            border-left: 8px solid #9b8468;
+        }
+        .button {
+            display: inline-block;
+            background-color: #7b8f5f;
+            color: white;
+            padding: 12px 36px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin: 20px 0;
+            transition: 0.2s;
+        }
+        .button:hover {
+            background-color: #607348;
+            transform: scale(1.02);
+        }
+        footer {
+            background-color: #435a43;
+            color: #f5ebdb;
+            text-align: center;
+            padding: 2.5rem 1rem;
+            margin-top: 60px;
+            border-top: 6px solid #cfa668;
+        }
+        footer a {
+            color: #fbe5c2;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+        footer a:hover {
+            text-decoration: underline;
+        }
+        hr {
+            border: none;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #cbb592, transparent);
+            width: 70%;
+            margin: 30px auto;
+        }
+        @media (max-width: 700px) {
+            .navbar a { font-size: 1rem; white-space: normal; }
+            .page-header h1 { font-size: 2.3rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- same navigation -->
+    <div class="navbar">
+        <a href="index.html">🏠 Home</a>
+        <a href="about.html">📘 About Home Science</a>
+        <a href="extension.html">🌾 Extension Education</a>
+        <a href="nutrition.html">🍎 Nutrition & Food Science</a>
+        <a href="human-development.html">👪 Human Development</a>
+        <a href="textile-clothing.html">🧵 Textile & Clothing</a>
+        <a href="family-resource-mgmt.html">🏡 Family Resource Management</a>
+        <a href="resources.html">📚 Learning Resources</a>
+        <a href="contact.html">📞 Contact</a>
+    </div>
+
+    <!-- header -->
+    <div class="page-header">
+        <h1>🏡 family resource management</h1>
+        <p>manage wisely · live well · today & tomorrow</p>
+    </div>
+
+    <div class="container">
+        <!-- short intro -->
+        <p style="font-size:1.3rem; margin-bottom:2rem;">Family Resource Management is the art and science of using human and material resources to achieve personal and family goals. It covers financial planning, time management, housing, and decision‑making to enhance quality of life.</p>
+
+        <!-- key areas cards -->
+        <h2>🔍 what we manage</h2>
+        <div class="card-grid">
+            <div class="card">
+                <div class="icon">💰</div>
+                <h3>financial</h3>
+                <p>budgeting, saving, investing, debt management, insurance.</p>
+            </div>
+            <div class="card">
+                <div class="icon">⏳</div>
+                <h3>time & energy</h3>
+                <p>prioritising tasks, work‑life balance, reducing stress.</p>
+            </div>
+            <div class="card">
+                <div class="icon">🏠</div>
+                <h3>housing & space</h3>
+                <p>interior design, home safety, space utilisation, rental/ownership.</p>
+            </div>
+            <div class="card">
+                <div class="icon">🛒</div>
+                <h3>consumer decisions</h3>
+                <p>smart shopping, warranty, rights, avoiding scams.</p>
+            </div>
+            <div class="card">
+                <div class="icon">🤝</div>
+                <h3>human resources</h3>
+                <p>skills, abilities, communication, shared responsibilities.</p>
+            </div>
+        </div>
+
+        <!-- quick tips table -->
+        <h2>⚡ quick tips for smart management</h2>
+        <div class="tips-table">
+            <div class="tips-row">
+                <div class="tips-cell">📊 50/30/20 rule</div>
+                <div class="tips-cell">50% needs, 30% wants, 20% savings – simple budgeting.</div>
+            </div>
+            <div class="tips-row">
+                <div class="tips-cell">📅 weekly planning</div>
+                <div class="tips-cell">set aside 15 minutes each week to plan meals, chores, and errands.</div>
+            </div>
+            <div class="tips-row">
+                <div class="tips-cell">🛡️ emergency fund</div>
+                <div class="tips-cell">aim for 3‑6 months of expenses in a separate account.</div>
+            </div>
+            <div class="tips-row">
+                <div class="tips-cell">🔌 energy saving</div>
+                <div class="tips-cell">unplug devices, use LED bulbs, air‑dry clothes – save money and planet.</div>
+            </div>
+            <div class="tips-row">
+                <div class="tips-cell">📝 involve family</div>
+                <div class="tips-cell">hold family meetings to discuss goals and share responsibilities.</div>
+            </div>
+        </div>
+
+        <!-- eye‑opening fact -->
+        <div class="highlight-fact">
+            💡 <strong>did you know?</strong> Households that create a monthly budget save on average 20% more than those that don’t – and feel less financial stress.
+        </div>
+
+        <!-- call to action button -->
+        <div style="text-align: center;">
+            <a href="#" class="button">🏡 explore careers in resource management</a>
+        </div>
+
+        <!-- tiny extra: current trend -->
+        <hr>
+        <p style="text-align: center; font-size:1.2rem;"><em>🔥 hot area: sustainable living & digital tools for home finance.</em></p>
+        <hr>
+    </div>
+
+    <!-- footer -->
+    <footer>
+        <p style="font-size:1.5rem;">❤️‍🔥 Home Science — knowledge that lives at home</p>
+        <p>
+            <a href="index.html">Home</a> |
+            <a href="about.html">About</a> |
+            <a href="extension.html">Extension</a> |
+            <a href="nutrition.html">Nutrition</a> |
+            <a href="human-development.html">Human Development</a> |
+            <a href="textile-clothing.html">Textile</a> |
+            <a href="family-resource-mgmt.html">Resource Management</a> |
+            <a href="resources.html">Learning Resources</a> |
+            <a href="contact.html">Contact</a>
+        </p>
+        <p style="margin-top:20px;">🌍 spreading awareness · #HomeScienceForAll</p>
+        <p>© 2026 Home Science awareness initiative — designed for open learning</p>
+    </footer>
+</body>
+</html>

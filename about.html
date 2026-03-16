@@ -1,0 +1,360 @@
+We need a fresh, distinct "About Home Science" page – different from the index. Below is a complete HTML page with unique content: history, influential figures, global perspectives, and future scope, while keeping the same navigation and visual theme.
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Home Science · Heritage & Future</title>
+    <style>
+        /* === consistent styling with index (warm, earthy) === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background-color: #fcf9f4;
+            color: #2f3e2f;
+            line-height: 1.6;
+        }
+        .navbar {
+            background-color: #4a6b4a;
+            padding: 1rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 1.2rem 1.8rem;
+            border-bottom: 5px solid #d6b17e;
+            box-shadow: 0 4px 12px rgba(0,20,0,0.1);
+        }
+        .navbar a {
+            color: #fdf7ed;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            padding: 0.4rem 0.2rem;
+            border-bottom: 2px solid transparent;
+            transition: 0.2s;
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+        }
+        .navbar a:hover {
+            border-bottom-color: #f5d7a7;
+            color: #fef3d9;
+            transform: translateY(-2px);
+        }
+        .navbar a[href="about.html"] {
+            border-bottom-color: #f5d7a7;
+            font-weight: 600;
+        }
+        .page-header {
+            background: linear-gradient(145deg, #efe7db, #fffaf2);
+            text-align: center;
+            padding: 3rem 1.5rem 2rem;
+        }
+        .page-header h1 {
+            font-size: 3.2rem;
+            font-weight: 300;
+            color: #3b543b;
+            text-shadow: 2px 2px 0 #ded1bd;
+            margin-bottom: 0.5rem;
+        }
+        .page-header p {
+            font-size: 1.4rem;
+            max-width: 800px;
+            margin: 1rem auto;
+            color: #4e624e;
+            background: rgba(210, 185, 150, 0.2);
+            padding: 0.8rem 2rem;
+            border-radius: 60px;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 0 25px;
+        }
+        h2 {
+            font-size: 2.3rem;
+            color: #4f6b4f;
+            border-left: 8px solid #b5946e;
+            padding-left: 20px;
+            margin: 2.8rem 0 1.8rem 0;
+            font-weight: 400;
+        }
+        h3 {
+            font-size: 1.9rem;
+            color: #7d623c;
+            margin: 2.2rem 0 1.2rem;
+            font-weight: 350;
+            border-bottom: 2px dotted #decbb2;
+            padding-bottom: 6px;
+        }
+        p {
+            font-size: 1.18rem;
+            color: #3e533e;
+            margin-bottom: 1.2rem;
+        }
+        .intro-card {
+            background: #f2ece1;
+            border-radius: 50px;
+            padding: 2rem 2.8rem;
+            margin: 2rem 0 3rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.03);
+            font-size: 1.2rem;
+            border: 1px solid #dac9b2;
+        }
+        .timeline-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+        .timeline-item {
+            background: white;
+            border-radius: 30px;
+            padding: 1.5rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            box-shadow: 0 6px 14px rgba(110, 80, 40, 0.05);
+            border-left: 10px solid #9b8468;
+        }
+        .year-badge {
+            background: #4f6b4f;
+            color: white;
+            font-size: 1.8rem;
+            font-weight: 300;
+            padding: 0.5rem 1.2rem;
+            border-radius: 60px;
+            min-width: 120px;
+            text-align: center;
+        }
+        .timeline-item p {
+            margin: 0;
+            font-size: 1.15rem;
+        }
+        .portrait-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        .portrait-card {
+            background: white;
+            border-radius: 30px;
+            padding: 1.8rem 1.2rem;
+            text-align: center;
+            border: 1px solid #e3d5c0;
+            transition: 0.15s;
+        }
+        .portrait-card:hover {
+            background: #f8f2e8;
+        }
+        .portrait-card .name {
+            font-size: 1.8rem;
+            color: #826e4e;
+            margin: 15px 0 5px;
+        }
+        .portrait-card .years {
+            color: #6a7f6a;
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+        }
+        .portrait-card .contribution {
+            font-style: italic;
+            color: #4f604f;
+        }
+        .pill-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin: 30px 0;
+        }
+        .pill {
+            background: #e5d9c9;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            color: #2f462f;
+        }
+        .insight-box {
+            background: #d9cdb8;
+            border-radius: 40px;
+            padding: 2.5rem;
+            margin: 50px 0;
+            color: #2b3b2b;
+            font-size: 1.3rem;
+            text-align: center;
+        }
+        footer {
+            background-color: #435a43;
+            color: #f5ebdb;
+            text-align: center;
+            padding: 2.5rem 1rem;
+            margin-top: 60px;
+            border-top: 6px solid #cfa668;
+        }
+        footer a {
+            color: #fbe5c2;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+        footer a:hover {
+            text-decoration: underline;
+        }
+        hr {
+            border: none;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #cbb592, transparent);
+            width: 70%;
+            margin: 40px auto;
+        }
+        @media (max-width: 700px) {
+            .navbar a { font-size: 1rem; white-space: normal; }
+            .page-header h1 { font-size: 2.3rem; }
+            .timeline-item { flex-direction: column; text-align: center; gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- ========== SAME NAVIGATION AS INDEX ========== -->
+    <div class="navbar">
+        <a href="index.html">🏠 Home</a>
+        <a href="about.html">📘 About Home Science</a>
+        <a href="extension.html">🌾 Extension Education</a>
+        <a href="nutrition.html">🍎 Nutrition & Food Science</a>
+        <a href="human-development.html">👪 Human Development</a>
+        <a href="textile-clothing.html">🧵 Textile & Clothing</a>
+        <a href="family-resource-mgmt.html">🏡 Family Resource Management</a>
+        <a href="resources.html">📚 Learning Resources</a>
+        <a href="contact.html">📞 Contact</a>
+    </div>
+
+    <!-- PAGE HEADER (unique to about) -->
+    <div class="page-header">
+        <h1>📜 about home science</h1>
+        <p>from domestic arts to a dynamic discipline · heritage & future</p>
+    </div>
+
+    <div class="container">
+        <!-- definition / distinct angle -->
+        <div class="intro-card">
+            <p style="font-size:1.4rem;">✨ <strong>Home Science is not merely cooking or sewing – it is an evidence-based, holistic field that integrates natural sciences, social sciences, and humanities to enhance human well-being at every stage of life.</strong> Often called <em>“the science of living”</em>, it prepares individuals to create healthier, more sustainable families and communities.</p>
+        </div>
+
+        <!-- timeline of key moments (different from index) -->
+        <h2>⏳ milestones that shaped the field</h2>
+        <div class="timeline-grid">
+            <div class="timeline-item">
+                <span class="year-badge">1842–1911</span>
+                <p><strong>Ellen Swallow Richards</strong> – MIT’s first female graduate; applied chemistry to homes, co-founded the Lake Placid conferences, and coined “home economics” (later Home Science).</p>
+            </div>
+            <div class="timeline-item">
+                <span class="year-badge">1908</span>
+                <p><strong>American Home Economics Association</strong> founded, setting standards for research and education.</p>
+            </div>
+            <div class="timeline-item">
+                <span class="year-badge">1920s–30s</span>
+                <p><strong>Rural extension movement</strong> – Home Science agents taught farm families food preservation, nutrition, and home management across the US and India (through Lady Irwin College, established 1932).</p>
+            </div>
+            <div class="timeline-item">
+                <span class="year-badge">1960s–70s</span>
+                <p><strong>Decolonisation & global expansion</strong> – African and Asian universities adopt Home Science as a tool for community development; focus shifts to public health and women’s empowerment.</p>
+            </div>
+            <div class="timeline-item">
+                <span class="year-badge">1994</span>
+                <p><strong>Re-branding as Family & Consumer Sciences</strong> (USA) to reflect broader scope; many institutions retain “Home Science” (India, Kenya, etc.).</p>
+            </div>
+        </div>
+
+        <!-- influential figures (portraits) -->
+        <h2>🧑‍🏫 pioneers & visionaries</h2>
+        <div class="portrait-grid">
+            <div class="portrait-card">
+                <div class="name">Ellen S. Richards</div>
+                <div class="years">1842–1911</div>
+                <div class="contribution">“Mother of Home Economics” – sanitarian, chemist, founder of AHEA.</div>
+            </div>
+            <div class="portrait-card">
+                <div class="name">Rajammal P. Devadas</div>
+                <div class="years">1919–2012</div>
+                <div class="contribution">Eminent Indian nutritionist; expanded Home Science education, directed Sri Avinashilingam university.</div>
+            </div>
+            <div class="portrait-card">
+                <div class="name">Marjorie East</div>
+                <div class="years">1921–2008</div>
+                <div class="contribution">Advocated for research-based family studies; author of “Home Economics: Past, Present, Future”.</div>
+            </div>
+            <div class="portrait-card">
+                <div class="name">Lakshmi N. Menon</div>
+                <div class="years">1899–1994</div>
+                <div class="contribution">First Indian Minister of State for External Affairs; also a Home Science educator who promoted women’s education.</div>
+            </div>
+        </div>
+
+        <!-- global perspective today -->
+        <h2>🌐 home science around the world</h2>
+        <p>Today the discipline thrives under various names: <strong>Family & Consumer Sciences</strong> (USA, Philippines), <strong>Human Ecology</strong> (Canada, parts of Europe), <strong>Home Science</strong> (India, Bangladesh, Kenya, Nigeria), and <strong>Household and Nutrition Sciences</strong> (Germany). Curricula now include topics like <em>nutritional genomics, sustainable fashion, early childhood policy, gerontechnology, and community entrepreneurship</em>.</p>
+
+        <div class="pill-container">
+            <span class="pill">🇮🇳 India: 70+ universities</span>
+            <span class="pill">🇺🇸 USA: 200+ FCS programs</span>
+            <span class="pill">🇰🇪 Kenya: 8 public universities</span>
+            <span class="pill">🇵🇭 Philippines: 15 HEIs</span>
+            <span class="pill">🇬🇧 UK: food & textiles focus</span>
+        </div>
+
+        <!-- future directions (unique content) -->
+        <h2>🔭 future scope & emerging fields</h2>
+        <div style="background: #f2ebdf; border-radius: 40px; padding: 30px;">
+            <ul style="list-style-type: none; font-size:1.2rem;">
+                <li style="margin:15px 0;">🧬 <strong>Nutrigenomics</strong> – personalised nutrition based on genetics.</li>
+                <li style="margin:15px 0;">♻️ <strong>Circular textiles & zero‑waste fashion</strong> – sustainability in clothing.</li>
+                <li style="margin:15px 0;">🧠 <strong>Adolescent mental health & family counselling</strong> – increasing demand.</li>
+                <li style="margin:15px 0;">📱 <strong>Digital extension & mHealth</strong> – using technology to reach rural communities.</li>
+                <li style="margin:15px 0;">🏘️ <strong>Smart housing & inclusive design</strong> – for ageing populations.</li>
+            </ul>
+        </div>
+
+        <!-- quote / vision -->
+        <div class="insight-box">
+            “Home Science empowers people not only to cope with change, but to drive it – starting from their own homes.” <br>— International Federation for Home Economics (IFHE)
+        </div>
+
+        <!-- why it remains relevant -->
+        <h2>🤝 why awareness matters</h2>
+        <p>In a world facing climate change, health crises, and social fragmentation, Home Science offers practical, human‑centred solutions. It trains professionals who work at the intersection of science and compassion – whether as nutritionists, extension officers, textile innovators, or family counsellors. By spreading awareness, we hope more young people consider this rewarding path.</p>
+
+        <hr>
+        <p style="text-align:center;">🔍 <em>Explore the specialised pages using the navigation bar – each branch has its own deep dive.</em></p>
+        <hr>
+
+        <!-- subtle footer inside container -->
+        <div style="background: #f1eadf; border-radius: 50px; padding: 20px; margin: 40px 0; text-align: center;">
+            <p style="margin:0;">✍️ this page is part of the <strong>Home Science for All</strong> awareness project – facts verified, stories shared.</p>
+        </div>
+    </div>
+
+    <!-- FOOTER (same as index) -->
+    <footer>
+        <p style="font-size:1.5rem;">❤️‍🔥 Home Science — knowledge that lives at home</p>
+        <p>
+            <a href="index.html">Home</a> |
+            <a href="about.html">About</a> |
+            <a href="extension.html">Extension</a> |
+            <a href="nutrition.html">Nutrition</a> |
+            <a href="human-development.html">Human Development</a> |
+            <a href="textile-clothing.html">Textile</a> |
+            <a href="family-resource-mgmt.html">Resource Management</a> |
+            <a href="resources.html">Learning Resources</a> |
+            <a href="contact.html">Contact</a>
+        </p>
+        <p style="margin-top:20px;">🌍 spreading awareness · #HomeScienceForAll</p>
+        <p>© 2026 Home Science awareness initiative — designed for open learning</p>
+    </footer>
+</body>
+</html>
+```

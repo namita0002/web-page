@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Extension Education · Community Empowerment</title>
+    <style>
+        /* === consistent styling with index (warm, earthy) === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background-color: #fcf9f4;
+            color: #2f3e2f;
+            line-height: 1.6;
+        }
+        .navbar {
+            background-color: #4a6b4a;
+            padding: 1rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 1.2rem 1.8rem;
+            border-bottom: 5px solid #d6b17e;
+            box-shadow: 0 4px 12px rgba(0,20,0,0.1);
+        }
+        .navbar a {
+            color: #fdf7ed;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            padding: 0.4rem 0.2rem;
+            border-bottom: 2px solid transparent;
+            transition: 0.2s;
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+        }
+        .navbar a:hover {
+            border-bottom-color: #f5d7a7;
+            color: #fef3d9;
+            transform: translateY(-2px);
+        }
+        .navbar a[href="extension.html"] {
+            border-bottom-color: #f5d7a7;
+            font-weight: 600;
+        }
+        .page-header {
+            background: linear-gradient(145deg, #efe7db, #fffaf2);
+            text-align: center;
+            padding: 3rem 1.5rem 2rem;
+        }
+        .page-header h1 {
+            font-size: 3.2rem;
+            font-weight: 300;
+            color: #3b543b;
+            text-shadow: 2px 2px 0 #ded1bd;
+            margin-bottom: 0.5rem;
+        }
+        .page-header p {
+            font-size: 1.4rem;
+            max-width: 800px;
+            margin: 1rem auto;
+            color: #4e624e;
+            background: rgba(210, 185, 150, 0.2);
+            padding: 0.8rem 2rem;
+            border-radius: 60px;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 0 25px;
+        }
+        h2 {
+            font-size: 2.3rem;
+            color: #4f6b4f;
+            border-left: 8px solid #b5946e;
+            padding-left: 20px;
+            margin: 2.8rem 0 1.8rem 0;
+            font-weight: 400;
+        }
+        h3 {
+            font-size: 1.9rem;
+            color: #7d623c;
+            margin: 2.2rem 0 1.2rem;
+            font-weight: 350;
+            border-bottom: 2px dotted #decbb2;
+            padding-bottom: 6px;
+        }
+        p {
+            font-size: 1.18rem;
+            color: #3e533e;
+            margin-bottom: 1.2rem;
+        }
+        .highlight {
+            background: #f2ece1;
+            border-radius: 50px;
+            padding: 2rem 2.8rem;
+            margin: 2rem 0 3rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.03);
+            font-size: 1.2rem;
+            border: 1px solid #dac9b2;
+        }
+        .grid-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 40px 0;
+        }
+        .card {
+            background: white;
+            border-radius: 32px;
+            padding: 2rem 1.8rem;
+            box-shadow: 0 15px 25px -8px rgba(80, 60, 30, 0.1);
+            border: 1px solid #e7dccc;
+        }
+        .card h4 {
+            font-size: 1.8rem;
+            color: #5e7352;
+            margin-bottom: 15px;
+            font-weight: 400;
+        }
+        .card ul {
+            list-style-type: none;
+        }
+        .card li {
+            margin: 12px 0;
+            font-size: 1.15rem;
+            padding-left: 28px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="%239f8b6f"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>') left center no-repeat;
+            background-size: 20px;
+        }
+        .method-pill {
+            display: inline-block;
+            background: #e5d9c9;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-size: 1.1rem;
+            margin: 5px 8px 5px 0;
+            color: #2f462f;
+        }
+        .case-box {
+            background: #e2d9cb;
+            border-radius: 40px;
+            padding: 2rem;
+            margin: 30px 0;
+            border-left: 10px solid #9b8468;
+        }
+        footer {
+            background-color: #435a43;
+            color: #f5ebdb;
+            text-align: center;
+            padding: 2.5rem 1rem;
+            margin-top: 60px;
+            border-top: 6px solid #cfa668;
+        }
+        footer a {
+            color: #fbe5c2;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+        footer a:hover {
+            text-decoration: underline;
+        }
+        hr {
+            border: none;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #cbb592, transparent);
+            width: 70%;
+            margin: 40px auto;
+        }
+        @media (max-width: 700px) {
+            .navbar a { font-size: 1rem; white-space: normal; }
+            .page-header h1 { font-size: 2.3rem; }
+            .grid-2col { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- ========== SAME NAVIGATION ========== -->
+    <div class="navbar">
+        <a href="index.html">🏠 Home</a>
+        <a href="about.html">📘 About Home Science</a>
+        <a href="extension.html">🌾 Extension Education</a>
+        <a href="nutrition.html">🍎 Nutrition & Food Science</a>
+        <a href="human-development.html">👪 Human Development</a>
+        <a href="textile-clothing.html">🧵 Textile & Clothing</a>
+        <a href="family-resource-mgmt.html">🏡 Family Resource Management</a>
+        <a href="resources.html">📚 Learning Resources</a>
+        <a href="contact.html">📞 Contact</a>
+    </div>
+
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+        <h1>🌾 extension education</h1>
+        <p>bridging research & rural communities · empowering change</p>
+    </div>
+
+    <div class="container">
+        <!-- definition & philosophy (distinct from index/about) -->
+        <div class="highlight">
+            <p><strong>Extension Education</strong> is a applied behavioural science that takes knowledge from universities and research institutions to the people – especially rural families – through non‑formal education. It’s a two‑way process: extension workers teach modern techniques and also bring community problems back to researchers. The goal? To improve living standards by enabling people to help themselves.</p>
+        </div>
+
+        <!-- core principles (three columns) -->
+        <h2>🧭 core principles</h2>
+        <div class="grid-2col">
+            <div class="card">
+                <h4>👥 people‑centred</h4>
+                <p>Starts with the needs, culture and resources of the community. “With the people, not for the people.”</p>
+            </div>
+            <div class="card">
+                <h4>🎓 learning by doing</h4>
+                <p>Demonstrations, farm schools, and hands‑on workshops ensure skills are truly adopted.</p>
+            </div>
+            <div class="card">
+                <h4>🤝 partnership</h4>
+                <p>Links government, NGOs, agricultural universities, and local leaders for lasting impact.</p>
+            </div>
+            <div class="card">
+                <h4>⚖️ sustainability</h4>
+                <p>Builds local capacity so communities continue improving after the project ends.</p>
+            </div>
+        </div>
+
+        <!-- key extension methods (list with chips) -->
+        <h2>🧰 extension methods & tools</h2>
+        <div style="margin:20px 0;">
+            <span class="method-pill">📢 farm demonstrations</span>
+            <span class="method-pill">🌱 method & result demos</span>
+            <span class="method-pill">📺 farmer field schools</span>
+            <span class="method-pill">📰 posters & pamphlets</span>
+            <span class="method-pill">📻 radio / community audio</span>
+            <span class="method-pill">📱 mobile apps & SMS</span>
+            <span class="method-pill">🗣️ group discussions</span>
+            <span class="method-pill">🚜 farm visits</span>
+            <span class="method-pill">🎭 folk media / street plays</span>
+            <span class="method-pill">📊 self-help groups</span>
+        </div>
+        <p>Modern extension blends traditional face‑to‑face with digital tools (e‑extension) to reach more people faster. In India, the <strong>Agricultural Technology Management Agency (ATMA)</strong> and <strong>Krishi Vigyan Kendras (KVK)</strong> are backbone institutions.</p>
+
+        <!-- real-world impact: case studies (unique content) -->
+        <h2>🌟 where extension makes a difference</h2>
+        <div class="case-box">
+            <p style="font-weight:bold;">📍 Case: Dairy development in Karnataka, India</p>
+            <p>Extension agents trained women in self‑help groups on cattle nutrition, artificial insemination, and record keeping. Milk yield increased by 40% in two years; women now manage cooperative societies.</p>
+        </div>
+        <div class="case-box">
+            <p style="font-weight:bold;">📍 Case: Nutrition gardens in Malawi</p>
+            <p>Through community‑based extension, families learned to grow vitamin‑rich vegetables in small home gardens. Child malnutrition rates dropped by 25% in participating villages.</p>
+        </div>
+
+        <!-- career pathways -->
+        <h2>💼 careers in extension education</h2>
+        <div style="background: #f2ebdf; border-radius: 40px; padding: 30px;">
+            <ul style="list-style-type: none; font-size:1.2rem;">
+                <li style="margin:15px 0;">🌾 <strong>Extension Officer / Agricultural Officer</strong> (government / KVK)</li>
+                <li style="margin:15px 0;">📘 <strong>Program Coordinator</strong> (NGOs / international development)</li>
+                <li style="margin:15px 0;">📊 <strong>Community Development Manager</strong></li>
+                <li style="margin:15px 0;">🎓 <strong>Lecturer / Researcher</strong> (extension education)</li>
+                <li style="margin:15px 0;">📱 <strong>Digital Extension Specialist</strong> (agri‑tech firms)</li>
+                <li style="margin:15px 0;">🤝 <strong>Livelihoods Advisor</strong> (World Bank, UN agencies)</li>
+            </ul>
+        </div>
+
+        <!-- famous quote in extension -->
+        <div style="background:#d9cdb8; border-radius:50px; padding:2rem; margin:40px 0; text-align:center; font-size:1.3rem;">
+            “Extension is not merely a transfer of information, but a process of working with people to help them analyse their own problems and find solutions.” <br>— Adapted from Paulo Freire
+        </div>
+
+        <!-- link to other pages -->
+        <hr>
+        <p style="text-align:center;">🔍 <em>Continue exploring: <a href="nutrition.html" style="color:#4a6b4a;">Nutrition</a> · <a href="human-development.html">Human Development</a> · <a href="textile-clothing.html">Textiles</a></em></p>
+        <hr>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p style="font-size:1.5rem;">❤️‍🔥 Home Science — knowledge that lives at home</p>
+        <p>
+            <a href="index.html">Home</a> |
+            <a href="about.html">About</a> |
+            <a href="extension.html">Extension</a> |
+            <a href="nutrition.html">Nutrition</a> |
+            <a href="human-development.html">Human Development</a> |
+            <a href="textile-clothing.html">Textile</a> |
+            <a href="family-resource-mgmt.html">Resource Management</a> |
+            <a href="resources.html">Learning Resources</a> |
+            <a href="contact.html">Contact</a>
+        </p>
+        <p style="margin-top:20px;">🌍 spreading awareness · #HomeScienceForAll</p>
+        <p>© 2026 Home Science awareness initiative — designed for open learning</p>
+    </footer>
+</body>
+</html>
